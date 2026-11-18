@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "drizzle-orm": "0.45.4",
-    "next": "16.4.2",
+    "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -35,7 +35,7 @@
     "@vitejs/plugin-rsc": "0.5.38",
     "drizzle-kit": "0.31.11",
     "eslint": "9.39.4",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.4.6",
     "fast-glob": "file:tools/fast-glob-adapter",
     "react-server-dom-webpack": "19.3.1",
     "tailwindcss": "4.2.1",
