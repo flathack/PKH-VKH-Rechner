@@ -1,23 +1,23 @@
 {
   "schemaVersion": 1,
   "jurisdiction": "DE",
-  "calculationYear": 2026,
-  "effectiveFrom": "2026-01-01",
+  "calculationYear": 2027,
+  "effectiveFrom": "2027-01-01",
   "legalBasis": {
-    "title": "Prozesskostenhilfebekanntmachung 2026",
-    "shortName": "PKHB 2026",
-    "issuedOn": "2025-12-19",
-    "publishedOn": "2025-12-23",
-    "citation": "BGBl. 2025 I Nr. 360"
+    "title": "Prozesskostenhilfebekanntmachung 2027",
+    "shortName": "PKHB 2027",
+    "issuedOn": "2026-12-18",
+    "publishedOn": "2026-12-23",
+    "citation": "BGBl. 2026 I Nr. 420"
   },
   "sources": {
     "federalGazette": {
-      "title": "BGBl. 2025 I Nr. 360",
-      "url": "https://www.recht.bund.de/eli/bund/bgbl-1/2025/360"
+      "title": "BGBl. 2026 I Nr. 420",
+      "url": "https://www.recht.bund.de/eli/bund/bgbl-1/2026/420"
     },
     "pkhb": {
-      "title": "Prozesskostenhilfebekanntmachung 2026",
-      "url": "https://www.gesetze-im-internet.de/pkhb_2026/----.html"
+      "title": "Prozesskostenhilfebekanntmachung 2027",
+      "url": "https://www.gesetze-im-internet.de/pkhb_2027/----.html"
     },
     "zpo115": {
       "title": "§ 115 ZPO – Einsatz von Einkommen und Vermögen",
@@ -48,12 +48,12 @@
     },
     "ffb": {
       "label": "Landkreis Fürstenfeldbruck",
-      "employed": 295,
-      "party": 649,
-      "adult": 520,
-      "teen": 540,
-      "child": 443,
-      "youngChild": 408
+      "employed": 282,
+      "party": 619,
+      "adult": 496,
+      "teen": 518,
+      "child": 429,
+      "youngChild": 393
     },
     "muenchen": {
       "label": "Landeshauptstadt München",

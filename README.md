@@ -20,7 +20,7 @@ Prozess- und Verfahrenskostenhilfe nach § 115 ZPO.
 - Wohnkostenaufteilung nach Einkommen oder Köpfen
 - Mehrbedarfe und besondere Belastungen
 - druckbare Ergebnisübersicht
-- Bewilligungsdatum mit geprüften Rechtsständen 2025 und 2026; andere Daten werden nicht stillschweigend mit aktuellen Werten berechnet
+- Bewilligungsdatum mit geprüften Rechtsständen 2025, 2026 und 2027; andere Daten werden nicht stillschweigend mit aktuellen Werten berechnet
 - optionale Angaben zu einzusetzendem Vermögen und voraussichtlichen Kosten für den Vier-Raten-Vergleich
 - Einzelpositionen für weitere Einnahmen mit Empfänger, Zeitraum und Belegverweis
 - begründbarer Wohnkostenanteil und Folgeraten nach Wegfall befristeter Belastungen

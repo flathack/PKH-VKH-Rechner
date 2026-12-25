@@ -452,7 +452,7 @@ export default function Home() {
                     <option key={key} value={key}>{value.label}</option>
                   ))}
                 </select>
-                <small>Für München und Fürstenfeldbruck gelten regional erhöhte Beträge.</small>
+                <small>Die örtlichen Freibeträge richten sich nach dem gewählten Bewilligungsdatum.</small>
               </label>
               <MoneyInput id="net-income" label="Nettoeinkommen der Partei" value={netIncome} onChange={setNetIncome} hint="Bereits im Netto abgezogene Steuern und Beiträge nicht erneut erfassen." />
               <MoneyInput id="other-income" label="Sonstige monatliche Einnahmen der Partei" value={otherIncome} onChange={setOtherIncome} hint="Nur Einnahmen der Partei; Positionen unten nicht doppelt eintragen." />
