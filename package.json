@@ -1,6 +1,6 @@
 {
   "name": "pkh-vkh-rechner",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
@@ -41,7 +41,7 @@
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
     "vinext": "1.2.1",
-    "vite": "8.3.4",
+    "vite": "8.3.7",
     "wrangler": "4.171.0"
   },
   "type": "module",
@@ -53,6 +53,7 @@
     "fflate": "0.8.3",
     "miniflare": {
       "undici": "7.30.1"
-    }
+    },
+    "ws": "8.23.4"
   }
 }

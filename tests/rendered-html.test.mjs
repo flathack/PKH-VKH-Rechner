@@ -89,11 +89,12 @@ test("validiert das zentrale Rechtsstands-Manifest", () => {
   assert.ok(issuedOn <= publishedOn, "Ausfertigung muss spätestens bei Veröffentlichung liegen");
   assert.ok(publishedOn <= effectiveFrom, "Veröffentlichung muss spätestens bei Gültigkeitsbeginn liegen");
   assert.equal(Number(legalData.effectiveFrom.slice(0, 4)), legalData.calculationYear);
-  assert.equal(legalData.legalBasis.shortName, "PKHB 2026");
-  assert.equal(legalData.legalBasis.issuedOn, "2025-12-19");
-  assert.equal(legalData.legalBasis.publishedOn, "2025-12-23");
-  assert.equal(legalData.legalBasis.citation, "BGBl. 2025 I Nr. 360");
-  assert.equal(legalData.sources.federalGazette.url, "https://www.recht.bund.de/eli/bund/bgbl-1/2025/360");
+  assert.equal(legalData.legalBasis.shortName, "PKHB 2027");
+  assert.equal(legalData.effectiveFrom, "2027-01-01");
+  assert.equal(legalData.legalBasis.issuedOn, "2026-12-18");
+  assert.equal(legalData.legalBasis.publishedOn, "2026-12-23");
+  assert.equal(legalData.legalBasis.citation, "BGBl. 2026 I Nr. 420");
+  assert.equal(legalData.sources.federalGazette.url, "https://www.recht.bund.de/bgbl/1/2026/420/VO.html");
 
   for (const source of Object.values(legalData.sources)) {
     const url = new URL(source.url);
@@ -331,7 +332,7 @@ test("enthält keinen rechtlichen Disclaimer mehr", async () => {
   }
 });
 
-test("verwendet die amtlichen Freibeträge der PKHB 2026", () => {
+test("verwendet die amtlichen Freibeträge der PKHB 2027", () => {
   assert.deepEqual(ALLOWANCE_SETS, {
     bund: {
       label: "Übriges Bundesgebiet",
@@ -344,12 +345,12 @@ test("verwendet die amtlichen Freibeträge der PKHB 2026", () => {
     },
     ffb: {
       label: "Landkreis Fürstenfeldbruck",
-      employed: 295,
-      party: 649,
-      adult: 520,
-      teen: 540,
-      child: 443,
-      youngChild: 408,
+      employed: 282,
+      party: 619,
+      adult: 496,
+      teen: 518,
+      child: 429,
+      youngChild: 393,
     },
     muenchen: {
       label: "Landeshauptstadt München",
@@ -392,7 +393,18 @@ test("wählt den Rechtsstand nach Bewilligungsdatum und sperrt unbekannte Jahre"
   });
   assert.equal(legalDataForDate("2025-01-01")?.sources.pkhb.url, "https://www.gesetze-im-internet.de/pkhb_2025/----.html");
   assert.equal(legalDataForDate("2024-12-31"), null);
-  assert.equal(legalDataForDate("2027-01-01"), null);
+  assert.deepEqual(legalDataForDate("2026-12-31")?.allowanceSets.ffb, {
+    label: "Landkreis Fürstenfeldbruck", employed: 295, party: 649,
+    adult: 520, teen: 540, child: 443, youngChild: 408,
+  });
+  assert.equal(legalDataForDate("2026-12-31")?.legalBasis.citation, "BGBl. 2025 I Nr. 360");
+  assert.equal(legalDataForDate("2027-01-01")?.legalBasis.shortName, "PKHB 2027");
+  for (const [approvalDate, rate] of [["2026-12-31", 200], ["2027-01-01", 215]]) {
+    const law = legalDataForDate(approvalDate);
+    assert.ok(law);
+    assert.equal(calculatePkh(calculationInput({ location: "ffb", approvalDate, netIncome: 1049, employed: false }), law).monthlyRate, rate);
+  }
+  assert.equal(legalDataForDate("2028-01-01"), null);
   assert.equal(legalDataForDate("2026-02-30"), null);
 });
 
